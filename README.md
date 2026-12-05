@@ -35,6 +35,12 @@ This repository is an updated and repaired continuation of the original B3313 na
 * 📦 **Smart Cache System:** Downloads and maps the network configuration from the wiki once, saving it to a local `map` binary for instant subsequent launches.
 * ⏳ **Visual Progress Bar:** Real-time feedback during the initial deep-scan map compilation.
 
+> [!NOTE]
+> **The built-in `Draw map?` graph is only a raw node layout** — it is useful for seeing how the network connects, not for navigating. For a much better visual map to use alongside the navigator, see these community maps:
+>
+> * **v1.0.2 — Complete Map (B3313 v1.2), by lefilsalulu:** [Reddit post](https://www.reddit.com/r/sm64hacks/comments/1jdp0lk/complete_map_b3313_v12_just_finished/) · [PDF download](https://www.dropbox.com/scl/fi/y2hc7mxo85qr19ps0buh7/b3313-vector.pdf?rlkey=ifyr5ufxgyakh498nyeypupbo&st=p30t8por&e=1&dl=0)
+> * **UA — Interactive Map for B3313 Unabandoned A2, by mr_2_cents:** [Reddit post](https://www.reddit.com/r/B3313SM64/comments/1y9u2j9/an_interactive_map_for_b3313_unabandoned_a2/) · [Direct link](https://b3313-unpacked.github.io/b3313-unpacked/)
+
 ---
 
 ## 🚀 Getting Started
@@ -57,4 +63,5 @@ python nav.py
 ---
 
 ## ⚖️ License & Disclaimer
-This project is shared purely for educational, archival, and tool-preservation purposes within the custom gaming community. All data is scraped from the public community-driven B3313 Wiki.
+This project is shared purely for educational, archival, and tool-preservation purposes within the custom gaming community. All data is scraped from the public community-driven B3313 Wiki.  
+This is a fan-made project. Not affiliated with Nintendo or the developers of B3313.
