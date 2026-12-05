@@ -25,6 +25,12 @@ This repository is an updated and repaired continuation of the original B3313 na
   * Fixed a fundamental `dijkstar` math layout routing error that previously resulted in a permanent "Unable to find path".
   * Reversed the pathfinder algorithm logic so instructions are presented **forward/chronologically** (from the player's walking perspective) rather than backwards.
   * Implemented an inline, real-time terminal progress bar for the initial database building process.
+  * **Version filtering:** pick a B3313 version (UA, 1.0.2, or legacy 1.0 / 0.9 / 0.7 / 0.6.3 / 0.4 / all) and route only through areas that exist in that version.
+  * **UA-based routing:** `ua` uses the authoritative Unabandoned A2 Anniversary Edition area list; `1.0.2` additionally includes the cumulative v1.0/v1.0.1/v1.0.2 areas.
+  * **Directed routing graph:** one-way warps are respected, so a path is never suggested through a warp that does not lead there.
+  * **Circular map rendering:** the drawn map is a single circle layout that no longer requires `scipy` and no longer opens a duplicate window.
+  * **Menu, version and stage abbreviations:** short aliases such as `u`, `1`, `o`, plus case-insensitive stage names.
+  * **Legacy map rebuild prompt:** if only the old `map` file exists, you are asked to rebuild from the wiki (`Y/n`); answering `n` loads it in memory without overwriting `map_all`.
 
 ---
 
@@ -32,8 +38,43 @@ This repository is an updated and repaired continuation of the original B3313 na
 
 * 📍 **Chronological Tracking:** Gives clear directional descriptions moving forward from stage to stage.
 * 🛑 **Custom Constraints:** Options to skip paths requiring RNG, item caps (Vanish/Metal/Wing), or mandatory game deaths.
-* 📦 **Smart Cache System:** Downloads and maps the network configuration from the wiki once, saving it to a local `map` binary for instant subsequent launches.
+* 📦 **Smart Cache System:** Downloads and maps the network configuration from the wiki once, saving it to a local `map_all` binary for instant subsequent launches.
 * ⏳ **Visual Progress Bar:** Real-time feedback during the initial deep-scan map compilation.
+* 🗺️ **Version-Aware Routing:** A cached `version_areas.json` page list filters the graph per version, printing the area/connection count for the selected version.
+* 🧭 **Direction-Aware Warps:** Edges are recorded from the wiki `Warps`, `Leading here` and `Leading away` sections, so entrances that confirm a source exit are honoured.
+* ⌨️ **Abbreviations & Aliases:** Version menus accept short aliases, `v` prefixes are ignored, and stages resolve case-insensitively with or without a version qualifier.
+* ♻️ **Legacy Map Handling:** The map is built before the version prompt, and the old `map` file is never silently overwritten.
+
+---
+
+## ⌨️ Available Abbreviations
+
+A leading `v` is always ignored, so `vua`, `v1.0.2` and `v0.4` work as well.
+
+### Main version menu
+
+| Input | Result |
+| --- | --- |
+| `ua` · `u` · `ua2a` · `unabandoned` | UA (Unabandoned A2 Anniversary Edition) |
+| `1.0.2` · `1` · `1.0` | 1.0.2 — typing `1.0` prints a note, legacy v1.0 lives in the submenu |
+| `other-legacy` · `other` · `legacy` · `other/legacy` · `o` · `l` | opens the other/legacy submenu |
+
+### Other/legacy submenu
+
+| Input | Result |
+| --- | --- |
+| `1.0` · `1` | v1.0 |
+| `0.9` · `0.7` · `0.6.3` · `0.4` | the matching legacy version |
+| `all` | every area in the database |
+| `b` · `back` · `main` · `return` · `menu` | return to the main menu |
+
+### Stage names
+
+Stages are resolved case-insensitively, both as the full node name and as the base name without its version qualifier, e.g. `castle grounds`, `Dark Lobby`, `vanilla lobby`.
+
+### Yes/no prompts
+
+`y` / `n` answers the map-draw prompt; the legacy map rebuild prompt defaults to `Y`.
 
 ---
 
